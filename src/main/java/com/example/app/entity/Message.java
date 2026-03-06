@@ -1,9 +1,17 @@
 package com.example.app.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "messages")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Message {
 
     @Id
@@ -27,6 +35,8 @@ public class Message {
     @Column(name = "sent_at")
     private LocalDateTime sentAt;
 
-
-
+    @PrePersist
+    protected void onSend() {
+        sentAt = LocalDateTime.now();
     }
+}
